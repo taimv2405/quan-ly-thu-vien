@@ -45,7 +45,8 @@ public static class InPhieu
             foreach (var (nhan, giaTri) in phieu.ThongTin)
             {
                 g.DrawString(nhan + ":", chuDam, Brushes.Black, LeTrai, y);
-                g.DrawString(giaTri, chuThuong, Brushes.Black, LeTrai + 160, y);
+                var lechGiaTri = Math.Max(160F, g.MeasureString(nhan + ":", chuDam).Width + 12F);
+                g.DrawString(giaTri, chuThuong, Brushes.Black, LeTrai + lechGiaTri, y);
                 y += chuThuong.GetHeight(g) + DongCach;
             }
 
